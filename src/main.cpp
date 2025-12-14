@@ -130,18 +130,20 @@ int main()
          1.0f, -1.0f,  1.0f,
         -1.0f, -1.0f,  1.0f,
 
+        // Top face
         -1.0f,  1.0f, -1.0f,
          1.0f,  1.0f, -1.0f,
          1.0f,  1.0f,  1.0f,
          1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f, -1.0f,
+        -1.0f,  1.0f,  1.0f,
+        -1.0f,  1.0f, -1.0f,
 
+        // Bottom face
         -1.0f, -1.0f, -1.0f,
         -1.0f, -1.0f,  1.0f,
          1.0f, -1.0f, -1.0f,
          1.0f, -1.0f, -1.0f,
-         1.0f, -1.0f,  1.0f,
+        -1.0f, -1.0f,  1.0f,
          1.0f, -1.0f,  1.0f
     };
     unsigned int skyboxVAO, skyboxVBO;
@@ -191,6 +193,7 @@ int main()
         curShader.setVec3("viewPos", camera.Position);
 
         // Light properties
+        // Light 0: Sun (Warm/White)
         curShader.setVec3("pointLights[0].position", lightPos);
         curShader.setVec3("pointLights[0].ambient", 0.05f, 0.05f, 0.05f);
         curShader.setVec3("pointLights[0].diffuse", 1.8f, 1.8f, 1.8f);
@@ -199,13 +202,35 @@ int main()
         curShader.setFloat("pointLights[0].linear", 0.045f);
         curShader.setFloat("pointLights[0].quadratic", 0.0075f);
 
-        curShader.setVec3("pointLights[1].position", -20.0f, 10.0f, -20.0f);
-        curShader.setVec3("pointLights[1].ambient", 0.00f, 0.00f, 0.00f);
-        curShader.setVec3("pointLights[1].diffuse", 0.2f, 0.2f, 0.4f);
-        curShader.setVec3("pointLights[1].specular", 0.5f, 0.5f, 0.5f);
+        // Light 1: Blue Light
+        glm::vec3 lightPosBlue(15.0f, 5.0f, 15.0f); // Moved further away from Sun
+        curShader.setVec3("pointLights[1].position", lightPosBlue);
+        curShader.setVec3("pointLights[1].ambient", 0.05f, 0.05f, 0.1f);
+        curShader.setVec3("pointLights[1].diffuse", 0.1f, 0.1f, 5.0f); // Bright Blue
+        curShader.setVec3("pointLights[1].specular", 0.5f, 0.5f, 1.0f);
         curShader.setFloat("pointLights[1].constant", 1.0f);
-        curShader.setFloat("pointLights[1].linear", 0.14f);
-        curShader.setFloat("pointLights[1].quadratic", 0.07f);
+        curShader.setFloat("pointLights[1].linear", 0.045f); // Reduced attenuation for longer range
+        curShader.setFloat("pointLights[1].quadratic", 0.0075f);
+
+        // Light 2: Disabled (Zero intensity)
+        curShader.setVec3("pointLights[2].ambient", 0.0f, 0.0f, 0.0f);
+        curShader.setVec3("pointLights[2].diffuse", 0.0f, 0.0f, 0.0f);
+        curShader.setVec3("pointLights[2].specular", 0.0f, 0.0f, 0.0f);
+
+        // Render Blue Light Marker (Egg)
+        // Hack: Override ambient of first light (which affects everything) to make object glow
+        curShader.setVec3("pointLights[0].ambient", 0.0f, 0.0f, 10.0f); // Make it glow BLUE
+        curShader.setVec3("pointLights[0].diffuse", 0.0f, 0.0f, 0.0f);  // Disable diffuse for marker
+
+        glm::mat4 modelLightBlue = glm::mat4(1.0f);
+        modelLightBlue = glm::translate(modelLightBlue, lightPosBlue);
+        modelLightBlue = glm::scale(modelLightBlue, glm::vec3(0.5f)); // Slightly larger so we can see it at distance
+        curShader.setMat4("model", modelLightBlue);
+        marsModel.Draw(curShader); 
+
+        // RESTORE Light 0 (Sun) properties for the rest of the scene
+        curShader.setVec3("pointLights[0].ambient", 0.05f, 0.05f, 0.05f);
+        curShader.setVec3("pointLights[0].diffuse", 1.8f, 1.8f, 1.8f);
 
         // Third light (Green/Toxic glow from below)
         curShader.setVec3("pointLights[2].position", 20.0f, -10.0f, 20.0f);
@@ -518,6 +543,7 @@ unsigned int loadTexture(const char *path)
 
     return textureID;
 }
+unsigned int loadCubemapFromCross(const char *path)
 {
     unsigned int textureID;
     glGenTextures(1, &textureID);
@@ -565,8 +591,8 @@ unsigned int loadTexture(const char *path)
             { GL_TEXTURE_CUBE_MAP_NEGATIVE_X, 0, 1 }, // Left
             { GL_TEXTURE_CUBE_MAP_POSITIVE_Y, 1, 0 }, // Top
             { GL_TEXTURE_CUBE_MAP_NEGATIVE_Y, 1, 2 }, // Bottom
-            { GL_TEXTURE_CUBE_MAP_POSITIVE_Z, 3, 1 }, // Back
-            { GL_TEXTURE_CUBE_MAP_NEGATIVE_Z, 1, 1 }  // Front
+            { GL_TEXTURE_CUBE_MAP_POSITIVE_Z, 1, 1 }, // Front (was Back 3,1) - Swap to check match
+            { GL_TEXTURE_CUBE_MAP_NEGATIVE_Z, 3, 1 }  // Back (was Front 1,1)
         };
 
         GLenum format = GL_RGB;
