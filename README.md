@@ -6,22 +6,11 @@ This project implements a 3D Solar System simulation using **OpenGL** and **C++*
 
 You need the following libraries installed or available in your include path:
 1.  **GLFW** (Windowing)
-2.  **GLAD** (OpenGL Loader)
+2.  **GLEW**
 3.  **GLM** (Mathematics)
 4.  **stb_image** (Included implementation in `src/stb_image_impl.cpp`, but you need `stb_image.h`)
 
 ## Setup Instructions
-
-### 1. GLAD
-We use GLAD to load OpenGL function pointers.
-1.  Go to [https://glad.dav1d.de/](https://glad.dav1d.de/)
-2.  Language: C/C++
-3.  Specification: OpenGL
-4.  API: gl Version 3.3 or higher (Core Profile)
-5.  Click **Generate**.
-6.  Download the zip.
-7.  Copy `src/glad.c` to `d:\VS Code lib\Cg(lab3)\src\glad.c`.
-8.  Copy the `include/glad` and `include/KHR` folders to your Include path or a local `include/` directory.
 
 ### 2. Textures
 The application expects textures in the `textures/` folder.
