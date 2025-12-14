@@ -1,0 +1,25 @@
+# CMake generation dependency list for this directory.
+D:/VS Code lib/Cg(lab3)/CMakeLists.txt
+D:/VS Code lib/Cg(lab3)/build/CMakeFiles/3.28.1/CMakeCCompiler.cmake
+D:/VS Code lib/Cg(lab3)/build/CMakeFiles/3.28.1/CMakeCXXCompiler.cmake
+D:/VS Code lib/Cg(lab3)/build/CMakeFiles/3.28.1/CMakeRCCompiler.cmake
+D:/VS Code lib/Cg(lab3)/build/CMakeFiles/3.28.1/CMakeSystem.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeCInformation.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeCXXInformation.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeGenericSystem.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeRCInformation.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeSystemSpecificInformation.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Compiler/MSVC-C.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Compiler/MSVC-CXX.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Compiler/MSVC.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Platform/Windows-Initialize.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Platform/Windows-MSVC-C.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Platform/Windows-MSVC-CXX.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Platform/Windows-MSVC.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Platform/Windows.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Platform/WindowsPaths.cmake

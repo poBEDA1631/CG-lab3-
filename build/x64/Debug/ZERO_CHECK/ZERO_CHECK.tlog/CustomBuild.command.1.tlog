@@ -1,0 +1,10 @@
+^D:\VS CODE LIB\CG(LAB3)\BUILD\CMAKEFILES\05446D416868E679CD9238930CACC3A5\GENERATE.STAMP.RULE
+setlocal
+"D:\VS Code lib\Cg(lab3)\dependencies\cmake\cmake-3.28.1-windows-x86_64\bin\cmake.exe" "-SD:/VS Code lib/Cg(lab3)" "-BD:/VS Code lib/Cg(lab3)/build" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "D:/VS Code lib/Cg(lab3)/build/SolarSystemLab.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

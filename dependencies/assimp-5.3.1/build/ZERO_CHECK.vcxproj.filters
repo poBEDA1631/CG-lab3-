@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\CMakeFiles\0d782c9e8c25a23c6c94eb44589600dd\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{D5A5D1C8-3CA9-35C9-B31A-B41B5207350E}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

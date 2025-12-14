@@ -1,0 +1,10 @@
+^D:\VS CODE LIB\CG(LAB3)\DEPENDENCIES\ASSIMP-5.3.1\CODE\CMAKELISTS.TXT
+setlocal
+"D:\VS Code lib\Cg(lab3)\dependencies\cmake\cmake-3.28.1-windows-x86_64\bin\cmake.exe" "-SD:/VS Code lib/Cg(lab3)/dependencies/assimp-5.3.1" "-BD:/VS Code lib/Cg(lab3)/dependencies/assimp-5.3.1/build" --check-stamp-file "D:/VS Code lib/Cg(lab3)/dependencies/assimp-5.3.1/build/code/CMakeFiles/generate.stamp"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

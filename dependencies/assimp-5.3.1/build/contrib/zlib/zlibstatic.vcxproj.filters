@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\adler32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\compress.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\crc32.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\deflate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzclose.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzlib.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzread.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzwrite.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inflate.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\infback.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inftrees.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inffast.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\trees.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\uncompr.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\zutil.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zconf.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\zlib.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\crc32.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\deflate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzguts.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inffast.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inffixed.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inflate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inftrees.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\trees.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\zutil.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{63E86E93-B1B7-337C-8097-F32E68A38078}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{C8AE8B6F-945C-3A3F-9A8A-AB356FFE700B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

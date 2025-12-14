@@ -1,0 +1,13 @@
+prefix=D:/VS Code lib/Cg(lab3)/dependencies
+exec_prefix=D:/VS Code lib/Cg(lab3)/dependencies
+libdir=
+sharedlibdir=
+includedir=
+
+Name: zlib
+Description: zlib compression library
+Version: 
+
+Requires:
+Libs: -L${libdir} -L${sharedlibdir} -lz
+Cflags: -I${includedir}

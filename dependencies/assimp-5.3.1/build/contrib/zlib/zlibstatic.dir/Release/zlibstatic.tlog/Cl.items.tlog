@@ -1,0 +1,15 @@
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\adler32.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\adler32.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\compress.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\compress.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\crc32.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\crc32.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\deflate.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\deflate.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzclose.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\gzclose.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzlib.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\gzlib.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzread.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\gzread.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\gzwrite.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\gzwrite.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inflate.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\inflate.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\infback.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\infback.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inftrees.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\inftrees.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\inffast.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\inffast.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\trees.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\trees.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\uncompr.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\uncompr.obj
+D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\contrib\zlib\zutil.c;D:\VS Code lib\Cg(lab3)\dependencies\assimp-5.3.1\build\contrib\zlib\zlibstatic.dir\Release\zutil.obj

@@ -1,0 +1,10 @@
+# CMake generation dependency list for this directory.
+D:/VS Code lib/Cg(lab3)/dependencies/assimp-5.3.1/contrib/zlib/CMakeLists.txt
+D:/VS Code lib/Cg(lab3)/dependencies/assimp-5.3.1/contrib/zlib/zconf.h.cmakein
+D:/VS Code lib/Cg(lab3)/dependencies/assimp-5.3.1/contrib/zlib/zlib.pc.cmakein
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CheckFunctionExists.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CheckIncludeFile.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CheckIncludeFileCXX.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/CheckTypeSize.cmake
+D:/VS Code lib/Cg(lab3)/dependencies/cmake/cmake-3.28.1-windows-x86_64/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake
