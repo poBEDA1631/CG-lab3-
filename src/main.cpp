@@ -422,6 +422,35 @@ int main()
         // We render it last or turn off depth writing to ensure it's "behind" everything
         // But since it's a model, we can just make it huge.
         
+        // -----------------------------------------------------------------------------------------
+        // VERTICAL ORBIT WINGS (3 Large Wings orbiting Sun)
+        // Orbiting in YZ plane (Rotation around X axis)
+        float verticalOrbitRadius = 35.0f; // Increased to 35.0f to clear Planet 5 (Egg) at 25.0f
+        for(int i = 0; i < 3; i++)
+        {
+            glm::mat4 modelVWing = glm::mat4(1.0f);
+            
+            // 120 degrees offset + animation
+            float angleOffset = glm::radians(120.0f * i);
+            float vertAngle = (float)glfwGetTime() * 0.5f + angleOffset;
+
+            float y = cos(vertAngle) * verticalOrbitRadius;
+            float z = sin(vertAngle) * verticalOrbitRadius;
+            float x = 0.0f; // Centered on X
+
+            modelVWing = glm::translate(modelVWing, glm::vec3(x, y, z));
+            
+            // Scale slightly smaller as requested (0.2f)
+            modelVWing = glm::scale(modelVWing, glm::vec3(0.2f));
+
+            // Tumble rotation
+            modelVWing = glm::rotate(modelVWing, (float)glfwGetTime(), glm::vec3(1.0f, 0.5f, 0.0f));
+
+            curShader.setMat4("model", modelVWing);
+            wingModel.Draw(curShader);
+        }
+        // -----------------------------------------------------------------------------------------
+
         // 2. Render Skybox
         glDepthFunc(GL_LEQUAL); 
         skyboxShader.use();
