@@ -18,8 +18,6 @@ void scroll_callback(GLFWwindow* window, double xoffset, double yoffset);
 void processInput(GLFWwindow *window);
 unsigned int loadTexture(const char *path);
 unsigned int loadCubemap(std::vector<std::string> faces);
-unsigned int loadCubemapFromCross(const char *path);
-
 
 // settings
 const unsigned int SCR_WIDTH = 1280;
@@ -98,8 +96,18 @@ int main()
     // Mars -> Egg
     Model marsModel("../obj/egg.glb");
 
-    // load skybox (using cross layout image)
-    unsigned int cubemapTexture = loadCubemapFromCross("d:/VS Code lib/Cg(lab3)/obj/pngegg.png");
+    // load skybox
+    std::vector<std::string> faces = {
+        "../textures/skybox/right.jpg",
+        "../textures/skybox/left.jpg",
+        "../textures/skybox/top.jpg",
+        "../textures/skybox/bottom.jpg",
+        "../textures/skybox/front.jpg",
+        "../textures/skybox/back.jpg"
+    };
+    unsigned int cubemapTexture = loadCubemap(faces);
+
+    // skybox VAO
     float skyboxVertices[] = {
         // positions          
         -1.0f,  1.0f, -1.0f,
@@ -130,20 +138,18 @@ int main()
          1.0f, -1.0f,  1.0f,
         -1.0f, -1.0f,  1.0f,
 
-        // Top face
         -1.0f,  1.0f, -1.0f,
          1.0f,  1.0f, -1.0f,
          1.0f,  1.0f,  1.0f,
          1.0f,  1.0f,  1.0f,
-        -1.0f,  1.0f,  1.0f,
-        -1.0f,  1.0f, -1.0f,
+         1.0f,  1.0f,  1.0f,
+         1.0f,  1.0f, -1.0f,
 
-        // Bottom face
         -1.0f, -1.0f, -1.0f,
         -1.0f, -1.0f,  1.0f,
          1.0f, -1.0f, -1.0f,
          1.0f, -1.0f, -1.0f,
-        -1.0f, -1.0f,  1.0f,
+         1.0f, -1.0f,  1.0f,
          1.0f, -1.0f,  1.0f
     };
     unsigned int skyboxVAO, skyboxVBO;
@@ -184,16 +190,13 @@ int main()
         curShader.use();
         
         // view/projection transformations
-        // view/projection transformations
-        // Increase Far Plane to 1000.0f to see the skybox
-        glm::mat4 projection = glm::perspective(glm::radians(camera.Zoom), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 1000.0f);
+        glm::mat4 projection = glm::perspective(glm::radians(camera.Zoom), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
         glm::mat4 view = camera.GetViewMatrix();
         curShader.setMat4("projection", projection);
         curShader.setMat4("view", view);
         curShader.setVec3("viewPos", camera.Position);
 
         // Light properties
-        // Light 0: Sun (Warm/White)
         curShader.setVec3("pointLights[0].position", lightPos);
         curShader.setVec3("pointLights[0].ambient", 0.05f, 0.05f, 0.05f);
         curShader.setVec3("pointLights[0].diffuse", 1.8f, 1.8f, 1.8f);
@@ -202,35 +205,13 @@ int main()
         curShader.setFloat("pointLights[0].linear", 0.045f);
         curShader.setFloat("pointLights[0].quadratic", 0.0075f);
 
-        // Light 1: Blue Light
-        glm::vec3 lightPosBlue(15.0f, 5.0f, 15.0f); // Moved further away from Sun
-        curShader.setVec3("pointLights[1].position", lightPosBlue);
-        curShader.setVec3("pointLights[1].ambient", 0.05f, 0.05f, 0.1f);
-        curShader.setVec3("pointLights[1].diffuse", 0.1f, 0.1f, 5.0f); // Bright Blue
-        curShader.setVec3("pointLights[1].specular", 0.5f, 0.5f, 1.0f);
+        curShader.setVec3("pointLights[1].position", -20.0f, 10.0f, -20.0f);
+        curShader.setVec3("pointLights[1].ambient", 0.00f, 0.00f, 0.00f);
+        curShader.setVec3("pointLights[1].diffuse", 0.2f, 0.2f, 0.4f);
+        curShader.setVec3("pointLights[1].specular", 0.5f, 0.5f, 0.5f);
         curShader.setFloat("pointLights[1].constant", 1.0f);
-        curShader.setFloat("pointLights[1].linear", 0.045f); // Reduced attenuation for longer range
-        curShader.setFloat("pointLights[1].quadratic", 0.0075f);
-
-        // Light 2: Disabled (Zero intensity)
-        curShader.setVec3("pointLights[2].ambient", 0.0f, 0.0f, 0.0f);
-        curShader.setVec3("pointLights[2].diffuse", 0.0f, 0.0f, 0.0f);
-        curShader.setVec3("pointLights[2].specular", 0.0f, 0.0f, 0.0f);
-
-        // Render Blue Light Marker (Egg)
-        // Hack: Override ambient of first light (which affects everything) to make object glow
-        curShader.setVec3("pointLights[0].ambient", 0.0f, 0.0f, 10.0f); // Make it glow BLUE
-        curShader.setVec3("pointLights[0].diffuse", 0.0f, 0.0f, 0.0f);  // Disable diffuse for marker
-
-        glm::mat4 modelLightBlue = glm::mat4(1.0f);
-        modelLightBlue = glm::translate(modelLightBlue, lightPosBlue);
-        modelLightBlue = glm::scale(modelLightBlue, glm::vec3(0.5f)); // Slightly larger so we can see it at distance
-        curShader.setMat4("model", modelLightBlue);
-        marsModel.Draw(curShader); 
-
-        // RESTORE Light 0 (Sun) properties for the rest of the scene
-        curShader.setVec3("pointLights[0].ambient", 0.05f, 0.05f, 0.05f);
-        curShader.setVec3("pointLights[0].diffuse", 1.8f, 1.8f, 1.8f);
+        curShader.setFloat("pointLights[1].linear", 0.14f);
+        curShader.setFloat("pointLights[1].quadratic", 0.07f);
 
         // Third light (Green/Toxic glow from below)
         curShader.setVec3("pointLights[2].position", 20.0f, -10.0f, 20.0f);
@@ -300,10 +281,8 @@ int main()
         
         // Render Planet 2
         glm::mat4 modelP2_Draw = modelP2;
-        modelP2_Draw = glm::rotate(modelP2_Draw, glm::radians(45.0f), glm::vec3(0.0f, 1.0f, 0.0f)); 
-        modelP2_Draw = glm::rotate(modelP2_Draw, time * 2.0f, glm::vec3(0.0f, 1.0f, 0.0f)); 
-        modelP2_Draw = glm::rotate(modelP2_Draw, glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f)); // Fix orientation (Feet down)
-        modelP2_Draw = glm::scale(modelP2_Draw, glm::vec3(0.35f)); // Scaled up Rooster Biker
+        modelP2_Draw = glm::rotate(modelP2_Draw, time * 2.0f, glm::vec3(0.0f, 1.0f, 0.0f)); // Self rotation
+        modelP2_Draw = glm::scale(modelP2_Draw, glm::vec3(0.02f));
         curShader.setMat4("model", modelP2_Draw);
         earthModel.Draw(curShader); // SAOChicken
 
@@ -366,10 +345,8 @@ int main()
 
         // Render Planet 4
         glm::mat4 modelP4_Draw = modelP4;
-        modelP4_Draw = glm::rotate(modelP4_Draw, glm::radians(45.0f), glm::vec3(0.0f, 1.0f, 0.0f)); 
-        modelP4_Draw = glm::rotate(modelP4_Draw, time * 1.0f, glm::vec3(0.0f, 1.0f, 0.0f)); 
-        modelP4_Draw = glm::rotate(modelP4_Draw, glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f)); // Fix orientation (Feet down)
-        modelP4_Draw = glm::scale(modelP4_Draw, glm::vec3(0.45f)); // Big Rooster Biker
+        modelP4_Draw = glm::rotate(modelP4_Draw, time * 1.0f, glm::vec3(0.0f, 1.0f, 0.0f)); // Self Spin
+        modelP4_Draw = glm::scale(modelP4_Draw, glm::vec3(0.03f)); // Big Chicken
         curShader.setMat4("model", modelP4_Draw);
         earthModel.Draw(curShader); // SAOChicken
 
@@ -418,39 +395,6 @@ int main()
         curShader.setMat4("model", modelP5_Draw);
         marsModel.Draw(curShader); // Egg
 
-        // 2. Render Nebula Skybox (as a huge model)
-        // We render it last or turn off depth writing to ensure it's "behind" everything
-        // But since it's a model, we can just make it huge.
-        
-        // -----------------------------------------------------------------------------------------
-        // VERTICAL ORBIT WINGS (3 Large Wings orbiting Sun)
-        // Orbiting in YZ plane (Rotation around X axis)
-        float verticalOrbitRadius = 35.0f; // Increased to 35.0f to clear Planet 5 (Egg) at 25.0f
-        for(int i = 0; i < 3; i++)
-        {
-            glm::mat4 modelVWing = glm::mat4(1.0f);
-            
-            // 120 degrees offset + animation
-            float angleOffset = glm::radians(120.0f * i);
-            float vertAngle = (float)glfwGetTime() * 0.5f + angleOffset;
-
-            float y = cos(vertAngle) * verticalOrbitRadius;
-            float z = sin(vertAngle) * verticalOrbitRadius;
-            float x = 0.0f; // Centered on X
-
-            modelVWing = glm::translate(modelVWing, glm::vec3(x, y, z));
-            
-            // Scale slightly smaller as requested (0.2f)
-            modelVWing = glm::scale(modelVWing, glm::vec3(0.2f));
-
-            // Tumble rotation
-            modelVWing = glm::rotate(modelVWing, (float)glfwGetTime(), glm::vec3(1.0f, 0.5f, 0.0f));
-
-            curShader.setMat4("model", modelVWing);
-            wingModel.Draw(curShader);
-        }
-        // -----------------------------------------------------------------------------------------
-
         // 2. Render Skybox
         glDepthFunc(GL_LEQUAL); 
         skyboxShader.use();
@@ -463,11 +407,6 @@ int main()
         glDrawArrays(GL_TRIANGLES, 0, 36);
         glBindVertexArray(0);
         glDepthFunc(GL_LESS);
-
-        // Restore lighting (though loop restarts anyway, but good practice if more draws followed)
-        curShader.setVec3("pointLights[0].ambient", 0.1f, 0.1f, 0.1f);
-        curShader.setVec3("pointLights[0].diffuse", 1.5f, 1.5f, 1.5f);
-        curShader.setVec3("pointLights[0].specular", 1.0f, 1.0f, 1.0f);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
@@ -572,101 +511,6 @@ unsigned int loadTexture(const char *path)
 
     return textureID;
 }
-unsigned int loadCubemapFromCross(const char *path)
-{
-    unsigned int textureID;
-    glGenTextures(1, &textureID);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, textureID);
-
-    int width, height, nrChannels;
-    unsigned char *data = stbi_load(path, &width, &height, &nrChannels, 0);
-    
-    if (data)
-    {
-        int faceW = width / 4;
-        int faceH = height / 3;
-        
-        // Standard Horizontal Cross Layout:
-        //     Top
-        // Left Front Right Back
-        //     Bottom
-        //
-        // Grid (x, y):
-        // Top:    1, 0
-        // Left:   0, 1
-        // Front:  1, 1
-        // Right:  2, 1
-        // Back:   3, 1
-        // Bottom: 1, 2
-        
-        // OpenGL Cubemap Order:
-        // GL_TEXTURE_CUBE_MAP_POSITIVE_X = Right
-        // GL_TEXTURE_CUBE_MAP_NEGATIVE_X = Left
-        // GL_TEXTURE_CUBE_MAP_POSITIVE_Y = Top
-        // GL_TEXTURE_CUBE_MAP_NEGATIVE_Y = Bottom
-        // GL_TEXTURE_CUBE_MAP_POSITIVE_Z = Back  (Note: OpenGL defines +Z as coming OUT of screen, often Back face)
-        // GL_TEXTURE_CUBE_MAP_NEGATIVE_Z = Front 
-        
-        // Note on Front/Back: It often depends on coordinate system. 
-        // Typically +Z is Back, -Z is Front in OpenGL.
-        
-        struct Face {
-            GLenum target;
-            int x, y; // Grid coords
-        };
-
-        Face faces[] = {
-            { GL_TEXTURE_CUBE_MAP_POSITIVE_X, 2, 1 }, // Right
-            { GL_TEXTURE_CUBE_MAP_NEGATIVE_X, 0, 1 }, // Left
-            { GL_TEXTURE_CUBE_MAP_POSITIVE_Y, 1, 0 }, // Top
-            { GL_TEXTURE_CUBE_MAP_NEGATIVE_Y, 1, 2 }, // Bottom
-            { GL_TEXTURE_CUBE_MAP_POSITIVE_Z, 1, 1 }, // Front (was Back 3,1) - Swap to check match
-            { GL_TEXTURE_CUBE_MAP_NEGATIVE_Z, 3, 1 }  // Back (was Front 1,1)
-        };
-
-        GLenum format = GL_RGB;
-        if (nrChannels == 4) format = GL_RGBA;
-
-        for (int i = 0; i < 6; i++) {
-            int startX = faces[i].x * faceW;
-            int startY = faces[i].y * faceH;
-            
-            // Extract sub-image
-            unsigned char *faceData = new unsigned char[faceW * faceH * nrChannels];
-            
-            for (int y = 0; y < faceH; y++) {
-                // Determine source row in main image
-                int srcY = startY + y;
-                // Copy row
-                // Destination: faceData row y
-                // Source: data row srcY, offset startX
-                unsigned char *dstRow = faceData + (y * faceW * nrChannels);
-                unsigned char *srcRow = data + ((srcY * width + startX) * nrChannels);
-                memcpy(dstRow, srcRow, faceW * nrChannels);
-            }
-
-            glTexImage2D(faces[i].target, 
-                         0, format, faceW, faceH, 0, format, GL_UNSIGNED_BYTE, faceData
-            );
-            
-            delete[] faceData;
-        }
-
-        stbi_image_free(data);
-    }
-    else
-    {
-        std::cout << "Cubemap Cross failed to load at path: " << path << std::endl;
-    }
-
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
-
-    return textureID;
-}
 
 unsigned int loadCubemap(std::vector<std::string> faces)
 {
@@ -680,11 +524,8 @@ unsigned int loadCubemap(std::vector<std::string> faces)
         unsigned char *data = stbi_load(faces[i].c_str(), &width, &height, &nrChannels, 0);
         if (data)
         {
-            GLenum format = GL_RGB;
-            if (nrChannels == 4) format = GL_RGBA;
-
             glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 
-                         0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data
+                         0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data
             );
             stbi_image_free(data);
         }
